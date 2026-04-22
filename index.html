@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNILA App</title>
+
+<style>
+:root { --bg:#0f172a; --card:#1e293b; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:Arial;
+  background:var(--bg);
+  color:white;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  background:var(--card);
+}
+
+.icon-group {
+  display:flex;
+  gap:12px;
+}
+
+.icon-btn {
+  font-size:22px;
+  cursor:pointer;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+  padding:16px;
+}
+
+button {
+  padding:16px;
+  border:none;
+  border-radius:12px;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+textarea {
+  width:100%;
+  height:120px;
+  border-radius:10px;
+  border:none;
+  padding:10px;
+}
+
+/* CORES */
+.unila { background:#2563eb; }
+.sigaa { background:#9333ea; }
+.gmail { background:#ea4335; }
+.google { background:#fbbc05; color:black; }
+.facebook { background:#1877f2; }
+.intercampi { background:#0ea5e9; }
+.contato { background:#22c55e; }
+.smartec { background:#06b6d4; }
+.biblioteca { background:#8b5cf6; }
+.enderecos { background:#eab308; color:black; }
+.ru { background:#f97316; }
+.notes { background:#14b8a6; }
+
+.page {
+  display:none;
+  padding:20px;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="icon-group">
+    <div class="icon-btn" onclick="goBack()">⬅</div>
+    <div class="icon-btn" onclick="goHome()">🏠</div>
+  </div>
+  <div>UNILA App</div>
+  <div></div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="menu">
+
+<button class="unila" onclick="openExternal('https://portal.unila.edu.br/')">Portal</button>
+<button class="sigaa" onclick="openExternal('https://sig.unila.edu.br/sigaa/verTelaLogin.do')">SIGAA</button>
+<button class="gmail" onclick="openExternal('https://mail.google.com/')">Gmail</button>
+<button class="google" onclick="openExternal('https://www.google.com/')">Google</button>
+
+<button class="facebook" onclick="openExternal('https://www.facebook.com/unila.oficial')">
+Page UNILA
+</button>
+
+<button class="biblioteca" onclick="openExternal('https://portal.unila.edu.br/biblioteca')">Bibliotecas</button>
+
+<button class="intercampi" onclick="openExternal('https://portal.unila.edu.br/proagi/delog/arquivos/horario-intercampi/quadro-de-horario-intercampi.pdf')">
+Intercampi
+</button>
+
+<button class="contato" onclick="openExternal('https://portal.unila.edu.br/prograd/contato')">Contato</button>
+
+<button class="smartec" onclick="openExternal('https://www.facebook.com/profile.php?id=61562436416014')">
+Smartec
+</button>
+
+<button class="enderecos" onclick="openPage('enderecosPage')">Endereços UNILA</button>
+<button class="ru" onclick="openPage('ruPage')">RU Restaurante</button>
+<button class="notes" onclick="openPage('notesPage')">Anotações</button>
+
+</div>
+
+<!-- ENDEREÇOS -->
+<div id="enderecosPage" class="page">
+
+<h2>📍 Endereços UNILA</h2><br>
+
+A UNILA possui várias unidades em Foz do Iguaçu - PR:<br><br>
+
+🏫 <b>Jardim Universitário (JU)</b><br>
+Av. Tarquínio Joslin dos Santos, 1000<br>
+CEP: 85870-650<br><br>
+
+🏢 <b>Unidade PTI (Parque Tecnológico Itaipu)</b><br>
+Av. Tancredo Neves, 6731<br>
+CEP: 85867-970<br><br>
+
+🏢 <b>Edifício Rio Almada</b><br>
+Av. Tancredo Neves, 3838<br><br>
+
+🏢 <b>Campus Integração</b><br>
+Av. Tancredo Neves, 3147<br>
+
+</div>
+
+<!-- RU -->
+<div id="ruPage" class="page">
+
+<h2>🍽️ Restaurante Universitário (RU)</h2><br>
+
+A UNILA possui dois Restaurantes Universitários em Foz do Iguaçu:<br><br>
+
+🏢 <b>RU Itaipu Parquetec</b><br>
+Bloco 03 (antigo Bloco 02)<br>
+Av. Tarquínio Joslin dos Santos, 1000<br><br>
+
+🏫 <b>RU Jardim Universitário (JU)</b><br>
+Av. Tarquínio Joslin dos Santos, 1000<br><br>
+
+<hr><br>
+
+<b>⏰ Horários (segunda a sexta)</b><br><br>
+
+📍 JU:<br>
+☕ Café: 06h45 – 08h00<br>
+🍛 Almoço: 11h00 – 13h00<br>
+🌙 Jantar: 17h30 – 19h30<br><br>
+
+📍 Parquetec:<br>
+🍛 Almoço: 11h00 – 14h30<br>
+🌙 Jantar: 17h30 – 19h30<br>
+
+</div>
+
+<!-- NOTAS -->
+<div id="notesPage" class="page">
+<textarea id="note"></textarea>
+<button onclick="saveNote()">Salvar</button>
+<div id="list"></div>
+</div>
+
+<script>
+
+function openExternal(url){
+  window.open(url, "_blank");
+  setTimeout(()=>{ window.location.href = url; }, 300);
+}
+
+/* NAVEGAÇÃO */
+let historyStack = [];
+
+function hideAll(){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById("home").style.display="none";
+}
+
+function openPage(id){
+  historyStack.push(id);
+  hideAll();
+  document.getElementById(id).style.display="block";
+}
+
+function goBack(){
+  if(historyStack.length > 1){
+    historyStack.pop();
+    let last = historyStack[historyStack.length - 1];
+    hideAll();
+    document.getElementById(last).style.display="block";
+  } else {
+    goHome();
+  }
+}
+
+function goHome(){
+  historyStack = [];
+  hideAll();
+  document.getElementById("home").style.display="grid";
+}
+
+/* NOTAS */
+function saveNote(){
+  const text = document.getElementById("note").value;
+  if(!text) return;
+
+  let notes = JSON.parse(localStorage.getItem("notes")||"[]");
+  notes.push(text);
+  localStorage.setItem("notes", JSON.stringify(notes));
+  document.getElementById("note").value="";
+  renderNotes();
+}
+
+function renderNotes(){
+  let notes = JSON.parse(localStorage.getItem("notes")||"[]");
+  const list = document.getElementById("list");
+  list.innerHTML="";
+
+  notes.forEach((n,i)=>{
+    let div=document.createElement("div");
+    div.innerHTML = n + "<br><button onclick='deleteNote("+i+")'>Excluir</button>";
+    list.appendChild(div);
+  });
+}
+
+function deleteNote(i){
+  let notes = JSON.parse(localStorage.getItem("notes")||"[]");
+  notes.splice(i,1);
+  localStorage.setItem("notes", JSON.stringify(notes));
+  renderNotes();
+}
+
+renderNotes();
+
+</script>
+
+</body>
+</html>
